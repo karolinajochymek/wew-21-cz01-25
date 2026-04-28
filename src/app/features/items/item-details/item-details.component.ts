@@ -4,7 +4,7 @@ import {
   inject,
 } from '@angular/core';
 import { CurrencyPipe, NgOptimizedImage } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map, switchMap } from 'rxjs/operators';
 
@@ -26,8 +26,8 @@ export class ItemDetailsComponent {
   // route.params is an Observable; switchMap chains to HTTP call
   readonly item = toSignal(
     this.route.params.pipe(
-      map((params) => Number(params['id'])),
-      switchMap((id) => this.dataService.getProductDetails(id)),
+      map((params: Params) => Number(params['id'])),
+      switchMap((id: number) => this.dataService.getProductDetails(id)),
     ),
     { initialValue: undefined },
   );

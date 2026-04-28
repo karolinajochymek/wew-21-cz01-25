@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DataService } from '../../../core/services/data.service';
-import { ItemsListComponent } from '../items/items-list/items-list.component';
+import { ItemsListComponent } from '../../items/items-list/items-list.component';
 import { ParentComponent } from './parent.component';
 
 describe('ParentComponent', () => {
