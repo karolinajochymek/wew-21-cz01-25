@@ -1,0 +1,22 @@
+<div class="card container my-4">
+  <div class="card-body">
+    <div class="card-title">
+      <span class="font-weight-bold">Parent component </span>
+    </div>
+    <!-- [(ngModel)] works with signal via getter/setter pattern;
+         here we use [ngModel] + (ngModelChange) for signal compatibility -->
+    <input
+      type="text"
+      [ngModel]="typedWord()"
+      (ngModelChange)="typedWord.set($event)"
+    />
+    <app-child [word]="typedWord()" />
+  </div>
+  <button
+    type="button"
+    class="btn btn-light my-4 mr-auto"
+    routerLink="/"
+  >
+    &lt; Back
+  </button>
+</div>

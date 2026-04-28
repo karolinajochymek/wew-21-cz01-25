@@ -1,0 +1,12 @@
+<!-- @if replaces *ngIf + <ng-container>; [class.clicked] replaces [ngClass] -->
+@if (item() && item().no) {
+  <div class="row" [class.clicked]="item().isClicked">
+    <div class="col">{{item().no}}</div>
+    <!-- pipes are standalone and imported directly in the component -->
+    <div class="col">{{item().name | lowPrice:item().price!}}</div>
+    <div class="col">{{item().price | currency:'USD':'symbol'}}</div>
+    <div class="col">{{item().quantity}}</div>
+    <!-- routerLink for navigation to item details -->
+    <a class="col blue" [routerLink]="['/items', item().no]">Details</a>
+  </div>
+}

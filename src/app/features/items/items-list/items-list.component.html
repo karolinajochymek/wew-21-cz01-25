@@ -1,0 +1,31 @@
+<div class="row py-2">
+  <div class="col-3">Filter by:</div>
+  <div class="col">
+    <!-- ngModel with two-way binding; FormsModule imported directly in component -->
+    <input type="text" [ngModel]="filter()" (ngModelChange)="filter.set($event)" />
+  </div>
+</div>
+
+<ul class="list-group list-group-flush py-2">
+  <li class="list-group-item">
+    <div class="row">
+      <div class="col">No</div>
+      <div class="col">Name</div>
+      <div class="col">Price</div>
+      <div class="col">Quantity</div>
+      <div class="col"></div>
+    </div>
+  </li>
+
+  <!-- @for replaces *ngFor; track is mandatory in Angular 21 -->
+  @for (item of filteredItems(); track item.no) {
+    <!-- @defer (on viewport) — defers rendering until the row enters the viewport -->
+    @defer (on viewport) {
+      <li class="list-group-item">
+        <app-item [item]="item" (clickedItem)="onClickedItem($event)" />
+      </li>
+    } @placeholder {
+      <li class="list-group-item">Loading…</li>
+    }
+  }
+</ul>
